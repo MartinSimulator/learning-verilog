@@ -101,3 +101,10 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 
 - more practice with a case statement
 - you can avoid a latch by adding default assignments above the case block
+
+### Lab (Pixel Mux)
+
+- Why is taking value[7:0] wrong for -1 and 256? --> both values rely on bits above the 7th bit so truncating them makes us take a completely different value. Additionally, the pixel output is unsigned and the 2's complement for negative numbers inverts the bit values 
+- This lab just involved a simple if/else if/else tree of comparison
+
+![pixel clamp circuit](circuit_sketches/2_pixel_clamp.png)
