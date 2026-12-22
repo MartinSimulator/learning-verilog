@@ -83,3 +83,21 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - This is a pretty simple exercise that shows there are two ways to perform combinational logic
     - The first is using an `assign` (e.g., `assign out = a & b;`)
     - The second is using an always block (e.g., inside the block: `if (a & b) out = 1;`)
+
+#### If statement latches
+
+- This is also a pretty simple exercise that simply emphasizes the fact that outputs must be assigned a value so if statements cannot lack an else statement
+- syntax is `if (...)` and the body can be inline or below and indented
+- multi-line bodies (if and case) must be wrapped with `begin` and `end`
+
+#### Case statement
+
+- case statements work similarly to C switch statements
+- you wrap the cases with `case (input e.g., sel)` and `endcase`
+- inside you put the possible values of the input (e.g., `2'b01` when sel is 2b wide and has value 1)
+- similar to if statements, we avoid latches by having a `default` case at the end
+
+#### Avoiding latches
+
+- more practice with a case statement
+- you can avoid a latch by adding default assignments above the case block
