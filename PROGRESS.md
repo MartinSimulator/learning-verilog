@@ -62,3 +62,24 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - a module instance is not like calling a Java method because modules are persistent and continuously run rather than being called and then having their functions/data fields accessed
 
 ![pixel mux circuit](circuit_sketches/1_pixel_mux.png)
+
+## Day 2 Notes
+
+### Lesson (Lesson Doc and Reference Doc)
+
+- `always @*` reruns when the signals it reads change
+  - inside, only use combinational logic `=` 
+  - the left side of an assign should be a wire while the left side in an always block should be a reg
+- Latch (D latch): level-sensitive memory element holding a 1b value
+  - when you write combinational logic (`always @*`) you are describing pure gates with no memory
+  - if you write an if or case statement and forget to assign a value in one of the branches, then the path must keep its previous value, but combinational gates cannot remember a previous value
+  - this means the synthesis tool must insert a latch (out must stay whatever it was before)
+- in Verilog, if even one operand in a comparison is unsigned, the entire comparison becomes unsigned
+
+### HDLBits
+
+#### Always blocks (combinational)
+
+- This is a pretty simple exercise that shows there are two ways to perform combinational logic
+    - The first is using an `assign` (e.g., `assign out = a & b;`)
+    - The second is using an always block (e.g., inside the block: `if (a & b) out = 1;`)
