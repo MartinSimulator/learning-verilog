@@ -15,6 +15,11 @@ for(i=0;i<256;i=i+1) for(j=0;j<256;j=j+1) for(s=0;s<2;s=s+1) begin
     if(y !== (sel ? b : a) || sum !== (i+j))
         $fatal(1,"mux/sum a=%0d b=%0d sel=%0d y=%0d sum=%0d",a,b,sel,y,sum);
 end
+
+a=8'd200; b=8'd201; sel=0; #1;
+if(y !== 8'd200 || sum !== 9'd401)
+    $fatal(1,"mux/sum a=%0d b=%0d sel=%0d y=%0d sum=%0d",a,b,sel,y,sum);
+
     $display("PASS day01"); $finish;
 end
 endmodule

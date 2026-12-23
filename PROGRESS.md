@@ -60,6 +60,7 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - Changing the order of the two assigns (y and sum) does not change behavior since they are independent of each other
 - `sum` needs nine bits because when we do unsigned addition, values past 255 wrap back around to 0. By adding a bit, we can add any two values from 0 to 255 and still have `sum` evaluate to the correct value
 - a module instance is not like calling a Java method because modules are persistent and continuously run rather than being called and then having their functions/data fields accessed
+- manually added one case to the testbench to test that the mux works properly and the sum computes the 9 bit unsigned value properly without wrapping
 
 ![pixel mux circuit](circuit_sketches/1_pixel_mux.png)
 
@@ -106,5 +107,6 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 
 - Why is taking value[7:0] wrong for -1 and 256? --> both values rely on bits above the 7th bit so truncating them makes us take a completely different value. Additionally, the pixel output is unsigned and the 2's complement for negative numbers inverts the bit values 
 - This lab just involved a simple if/else if/else tree of comparison
+- Manually added 3 test cases: negative (-10), high (300), and valid (200) inputs and check that they are properly clamped
 
 ![pixel clamp circuit](circuit_sketches/2_pixel_clamp.png)

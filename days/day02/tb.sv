@@ -13,6 +13,19 @@ for(i=-524288;i<=524287;i=i+1) begin
     value=i; expected=(i<0) ? 0 : ((i>255) ? 255 : i); #1;
     if(pixel !== expected) $fatal(1,"clamp input=%0d got=%0d expected=%0d",i,pixel,expected);
 end
+
+value=20'd300; #1;
+if (pixel !== 8'd255)
+    $fatal(1, "wide clamp input=%0d got=%0d expected=255", value, pixel);
+
+value=-20'sd10; #1;
+if (pixel !== 8'd0)
+    $fatal(1, "negative clamp input=%0d got=%0d expected=0", value, pixel);
+
+value=20'd200; #1;
+if (pixel !== 8'd200)
+    $fatal(1, "valid clamp input=%0d got=%0d expected=200", value, pixel);
+
     $display("PASS day02"); $finish;
 end
 endmodule
