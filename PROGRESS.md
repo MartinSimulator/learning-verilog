@@ -1,7 +1,7 @@
 # Progress and design journal
 
 - [x] Day 1: lesson, drills, local test, one added test, verbal explanation
-- [ ] Day 2: lesson, drills, local test, one added test, verbal explanation
+- [x] Day 2: lesson, drills, local test, one added test, verbal explanation
 - [ ] Day 3: lesson, drills, local test, one added test, verbal explanation
 - [ ] Day 4: lesson, drills, local test, one added test, verbal explanation
 - [ ] Day 5: lesson, drills, local test, one added test, verbal explanation
@@ -81,8 +81,8 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 #### Always blocks (combinational)
 
 - This is a pretty simple exercise that shows there are two ways to perform combinational logic
-    - The first is using an `assign` (e.g., `assign out = a & b;`)
-    - The second is using an always block (e.g., inside the block: `if (a & b) out = 1;`)
+  - The first is using an `assign` (e.g., `assign out = a & b;`)
+  - The second is using an always block (e.g., inside the block: `if (a & b) out = 1;`)
 
 #### If statement latches
 
@@ -102,7 +102,7 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - more practice with a case statement
 - you can avoid a latch by adding default assignments above the case block
 
-### Lab (Pixel Mux)
+### Lab (Pixel Clamp)
 
 - Why is taking value[7:0] wrong for -1 and 256? --> both values rely on bits above the 7th bit so truncating them makes us take a completely different value. Additionally, the pixel output is unsigned and the 2's complement for negative numbers inverts the bit values 
 - This lab just involved a simple if/else if/else tree of comparison
