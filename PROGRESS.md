@@ -110,3 +110,21 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - Manually added 3 test cases: negative (-10), high (300), and valid (200) inputs and check that they are properly clamped
 
 ![pixel clamp circuit](circuit_sketches/2_pixel_clamp.png)
+
+
+## Day 3 Notes
+
+### Lesson (Icarus Simulation)
+
+- Simulation: process of creating models that mimic behavior of device you're designing + creating models to exercise the device (test benches)
+- The simulator simply models behavior so it can be used for a wide variety of technologies (a synthesizer does need to know the target technology)
+- you can use test benches on the device as it is transformed from simulation to synthesizeable description
+- Icarus compilation: macro preprocessing -> compilation -> elaboration -> optional optimizations -> code generation
+- Libraries: you can list source files on the command line or in a command file so the compiler knows how to find the files of the program 
+- You can use the Macro Preprocessor to include library files into a main file; the preprocessor inserts the entire contents of the included file in place of the include directive 
+  - you can add directories to the search locations using `iverilog -I/directory/to/search example.v` 
+- use `-y` flags to tell iverilog compiler to look in the specified directory in order until an appropriate library file is found to resolve the module
+- using command files (which contain all source files), you can simplify compilation to `iverilog -c example.cf`
+- sometimes we might want to run a simulation with various inputs (e.g., micro-cohntroller with different ROM images)
+  - arguments can be entered on the command line and larger amounts of data can be read from files 
+  - e.g., `

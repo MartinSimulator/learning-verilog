@@ -18,7 +18,7 @@ end
 
 a=8'd200; b=8'd201; sel=0; #1;
 if(y !== 8'd200 || sum !== 9'd401)
-    $fatal(1,"mux/sum a=%0d b=%0d sel=%0d y=%0d sum=%0d",a,b,sel,y,sum);
+    $fatal(1,"wide sum a=%0d b=%0d sel=%0d y=%0d sum=%0d",a,b,sel,y,sum);
 
     $display("PASS day01"); $finish;
 end
