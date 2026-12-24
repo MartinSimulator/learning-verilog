@@ -2,7 +2,7 @@
 
 - [x] Day 1: lesson, drills, local test, one added test, verbal explanation
 - [x] Day 2: lesson, drills, local test, one added test, verbal explanation
-- [ ] Day 3: lesson, drills, local test, one added test, verbal explanation
+- [x] Day 3: lesson, drills, local test, one added test, verbal explanation
 - [ ] Day 4: lesson, drills, local test, one added test, verbal explanation
 - [ ] Day 5: lesson, drills, local test, one added test, verbal explanation
 - [ ] Day 6: lesson, drills, local test, one added test, verbal explanation
@@ -111,7 +111,6 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 
 ![pixel clamp circuit](circuit_sketches/2_pixel_clamp.png)
 
-
 ## Day 3 Notes
 
 ### Lesson (Icarus Simulation)
@@ -122,22 +121,22 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - Icarus compilation: macro preprocessing -> compilation -> elaboration -> optional optimizations -> code generation
 - Libraries: you can list source files on the command line or in a command file so the compiler knows how to find the files of the program 
 - You can use the Macro Preprocessor to include library files into a main file; the preprocessor inserts the entire contents of the included file in place of the include directive 
-  - you can add directories to the search locations using `iverilog -I/directory/to/search example.v` 
+  - you can add directories to the search locations using `iverilog -I/directory/to/search example.v`
 - use `-y` flags to tell iverilog compiler to look in the specified directory in order until an appropriate library file is found to resolve the module
 - using command files (which contain all source files), you can simplify compilation to `iverilog -c example.cf`
 - sometimes we might want to run a simulation with various inputs (e.g., micro-controller with different ROM images)
   - arguments can be entered on the command line and larger amounts of data can be read from files 
   - e.g., `iverilog -osqrt_plusargs.vvp sqrt_plusargs.v sqrt.v`
-          - `vvp sqrt_plusargs.vvp +x=81`
+    - `vvp sqrt_plusargs.vvp +x=81`
   - you can also read them from a file ( like `sqrt.hex`)
 
 ### Lesson (Reference Doc)
 
-  - for clocked stuff, you wrap it with `always @(posedge clk) begin ... end`
-  - use `<=` for register updates: right hand side is value before edge, left sstores it after edge
-  - no `else`: when if/else if are not taken, hold its old value (intentional)
-  - simulation signals are not just 0 or 1, they can be X (unknown) or Z (undriven/high-Z)
-  - all clocked values update on the edge so all inputs (right side) are old values
+- for clocked stuff, you wrap it with `always @(posedge clk) begin ... end`
+- use `<=` for register updates: right hand side is value before edge, left sstores it after edge
+- no `else`: when if/else if are not taken, hold its old value (intentional)
+- simulation signals are not just 0 or 1, they can be X (unknown) or Z (undriven/high-Z)
+- all clocked values update on the edge so all inputs (right side) are old values
 
 ### HDLBits
 
@@ -156,7 +155,7 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 
 - this exercise is very similar to the previous one (DFF with reset)
 - the main difference is our reset doesn't have to wait for the rising clk edge
-- we implement this with: `always @(posedge clk or posedge areset)` so the everything inside the block reruns immediately if areset changes 
+- we implement this with: `always @(posedge clk or posedge areset)` so the everything inside the block reruns immediately if areset changes
 
 ### Lab (Shift3)
 
@@ -165,5 +164,5 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - this lab was fairly simple
 - All I really did was add an else if statement to the always block where when rst isn't 1, we check if en is 1 and if it is we use clocked updates to the three output regs
 - why does the testbench drive on falling edges and check on rising edges? 
-  - I think it drives on falling edges because register changes occur after the rising edge so when we want to update registers we must change the input before the next rising edge (the previous falling edge is the earliest we can change them). We then check on the rising edge and then #1 so that it reads q0, q1, q2 after the <= updates have finished. 
+  - I think it drives on falling edges because register changes occur after the rising edge so when we want to update registers we must change the input before the next rising edge (the previous falling edge is the earliest we can change them). We then check on the rising edge and then #1 so that it reads q0, q1, q2 after the <= updates have finished.
 - what storage does 3x3 window need? --> we'd need registers for the two sets of 3 registers for the above rows
