@@ -125,7 +125,7 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
   - you can add directories to the search locations using `iverilog -I/directory/to/search example.v` 
 - use `-y` flags to tell iverilog compiler to look in the specified directory in order until an appropriate library file is found to resolve the module
 - using command files (which contain all source files), you can simplify compilation to `iverilog -c example.cf`
-- sometimes we might want to run a simulation with various inputs (e.g., micro-cohntroller with different ROM images)
+- sometimes we might want to run a simulation with various inputs (e.g., micro-controller with different ROM images)
   - arguments can be entered on the command line and larger amounts of data can be read from files 
   - e.g., `iverilog -osqrt_plusargs.vvp sqrt_plusargs.v sqrt.v`
           - `vvp sqrt_plusargs.vvp +x=81`
@@ -147,3 +147,23 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - The first two are both combinational (using `assign` and `always @*`)
 - the third way is clocked using `always @(posedge clk)`
 
+#### DFF with reset
+
+- in this exercise I got practice with using reset as a control signal
+- when reset is 1 we make the output 0, but if not then it's d
+
+#### DFF with asynchronous reset
+
+- this exercise is very similar to the previous one (DFF with reset)
+- the main difference is our reset doesn't have to wait for the rising clk edge
+- we implement this with: `always @(posedge clk or posedge areset)` so the everything inside the block reruns immediately if areset changes 
+
+### Lab (Shift3)
+
+- PREDICTION: the state after inputs 10, 20, stall 99, 30 should have q0=30, q1=20, q2=10
+- blocking assignments would break the shift registers because they occur immediately so if we were to change q0, then q1 would not get the old q0, but the new one
+- this lab was fairly simple
+- All I really did was add an else if statement to the always block where when rst isn't 1, we check if en is 1 and if it is we use clocked updates to the three output regs
+- why does the testbench drive on falling edges and check on rising edges? 
+  - I think it drives on falling edges because register changes occur after the rising edge so when we want to update registers we must change the input before the next rising edge (the previous falling edge is the earliest we can change them). We then check on the rising edge and then #1 so that it reads q0, q1, q2 after the <= updates have finished. 
+- what storage does 3x3 window need? --> we'd need registers for the two sets of 3 registers for the above rows
