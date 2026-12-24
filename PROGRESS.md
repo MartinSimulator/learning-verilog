@@ -166,3 +166,15 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - why does the testbench drive on falling edges and check on rising edges? 
   - I think it drives on falling edges because register changes occur after the rising edge so when we want to update registers we must change the input before the next rising edge (the previous falling edge is the earliest we can change them). We then check on the rising edge and then #1 so that it reads q0, q1, q2 after the <= updates have finished.
 - what storage does 3x3 window need? --> we'd need registers for the two sets of 3 registers for the above rows
+
+
+## Day 4 Notes
+
+### Lesson (Lesson Doc and Reference Doc)
+
+- An image filter computers output pixels by multiplying nearby pixels by coefficiencts and summing the results
+- Kernel: the full set of coefficients
+- With images, a pixel is an unsigned 8b value since brightness is never negative, but coefficients can be negative
+- For this to work, we have to make the pixel value signed, but values over 128 have a 1 at the front which read negative --> add a 0 to the front to make it 9b wide
+- multiplying an Nb number by an Mb number needs at most N+M bits -> 8+9 = 17 bit product (signed)
+  - in this week's lab we use 20 bits for the output since we'll eventually be adding 9 products in an accumulator which can be as small as `9 * (-32640) = -293760` and as big as `9 * 32385 = 291465` --> if the value is smaller than 20 bits we sign extend
