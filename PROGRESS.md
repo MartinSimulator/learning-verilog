@@ -130,3 +130,20 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
   - e.g., `iverilog -osqrt_plusargs.vvp sqrt_plusargs.v sqrt.v`
           - `vvp sqrt_plusargs.vvp +x=81`
   - you can also read them from a file ( like `sqrt.hex`)
+
+### Lesson (Reference Doc)
+
+  - for clocked stuff, you wrap it with `always @(posedge clk) begin ... end`
+  - use `<=` for register updates: right hand side is value before edge, left sstores it after edge
+  - no `else`: when if/else if are not taken, hold its old value (intentional)
+  - simulation signals are not just 0 or 1, they can be X (unknown) or Z (undriven/high-Z)
+  - all clocked values update on the edge so all inputs (right side) are old values
+
+### HDLBits
+
+#### Always blocks (clocked)
+
+- this is a pretty simple exercise where you perform an xor (`^`) operation three different ways
+- The first two are both combinational (using `assign` and `always @*`)
+- the third way is clocked using `always @(posedge clk)`
+
