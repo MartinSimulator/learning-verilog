@@ -127,4 +127,6 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - using command files (which contain all source files), you can simplify compilation to `iverilog -c example.cf`
 - sometimes we might want to run a simulation with various inputs (e.g., micro-cohntroller with different ROM images)
   - arguments can be entered on the command line and larger amounts of data can be read from files 
-  - e.g., `
+  - e.g., `iverilog -osqrt_plusargs.vvp sqrt_plusargs.v sqrt.v`
+          - `vvp sqrt_plusargs.vvp +x=81`
+  - you can also read them from a file ( like `sqrt.hex`)

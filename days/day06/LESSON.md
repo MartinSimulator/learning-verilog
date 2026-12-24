@@ -5,9 +5,97 @@
 
 ### Learn (45–60 min)
 
-Read LaForest's [handshake rules](https://fpgacpu.ca/fpga/handshake.html): Interfaces, Handshake Procedure, Avoiding Deadlocks and Livelocks. A transfer happens only at a rising edge with `valid && ready`. The producer holds valid and data stable until accepted. It must not wait for ready before asserting valid. A consumer can temporarily lower ready (backpressure).
+#### What to read, and why
 
-Implement a two-state controller: COLLECT and HOLD. In COLLECT, `in_ready=1`. Count only accepted inputs, from count=0 through count=8. Accepting the ninth input enters HOLD; `out_valid=1` until a rising edge with `out_ready=1`. That edge returns to COLLECT with count=0. No input is accepted while HOLD, even on the output-consumption edge. This deliberate one-cycle boundary keeps the first design simple.
+Read this section first, then LaForest's [handshake rules](https://fpgacpu.ca/fpga/handshake.html).
+You only need three parts of that page: **Interfaces**, **Handshake Procedure** (stop at "Delayed Handshakes"), and **Avoiding Deadlocks and Livelocks**.
+It is written for experienced designers, so do not worry about its mentions of AXI, skid buffers, or arbiters.
+
+LaForest says "source" and "destination" where this lesson says "producer" and "consumer."
+They mean the same thing: the side sending data and the side receiving it.
+
+There is no new REFERENCE.md reading today.
+The clocked `always` block from Day 3 is the Verilog you need.
+
+#### The problem: either side may need to wait
+
+On Day 5, the receiver always accepted every valid output.
+Real modules are not always ready, because the receiver may be busy or the sender may have nothing to send.
+A **ready/valid handshake** lets both sides agree on exactly when a piece of data moves:
+
+- `valid` is driven by the producer and means "I have real data for you."
+- `ready` is driven by the consumer and means "I can take data now."
+
+A **transfer** happens only at a rising clock edge where both are 1.
+If either is 0 at that edge, nothing moves.
+
+| `valid` | `ready` | At the rising edge |
+|---|---|---|
+| 0 | 0 | Nothing happens |
+| 0 | 1 | The consumer is waiting for data |
+| 1 | 0 | The producer is waiting and must keep its data steady |
+| 1 | 1 | Transfer |
+
+When a consumer lowers `ready` to make the producer wait, that is called **backpressure**.
+
+#### Rules that keep the handshake working
+
+1. Once the producer raises `valid`, it keeps `valid` high and its data unchanged until the transfer happens.
+   Otherwise the two signals could keep missing each other, so that no transfer ever completes.
+   This is a **livelock**.
+2. The producer must not wait for `ready` before raising `valid`.
+   The consumer is allowed to wait for `valid`, so if both sides waited, neither would ever go first.
+   This is a **deadlock**.
+3. The consumer may raise or lower `ready` whenever it needs to.
+
+#### What you are building
+
+The lab module, `burst9`, accepts nine inputs and then reports that the group is complete.
+It has no data ports, because today is only about the control logic.
+On Day 7 you will attach the arithmetic to this same controller, where the nine inputs are the nine multiplications of a 3×3 filter.
+
+`burst9` has two separate handshakes, and it plays a different role in each:
+
+| Handshake | Signals | Role of `burst9` | What `burst9` drives |
+|---|---|---|---|
+| Input side | `in_valid`, `in_ready` | Consumer | `in_ready` |
+| Output side | `out_valid`, `out_ready` | Producer | `out_valid` |
+
+#### The two states
+
+A **finite state machine** (FSM) is a circuit that remembers which mode it is in and changes mode when certain conditions are met.
+You built them in Logisim from a state register plus combinational logic, and it is the same here.
+This one has two states:
+
+| State | Meaning | `in_ready` | `out_valid` | Leaves when |
+|---|---|---|---|---|
+| COLLECT | Gathering inputs | 1 | 0 | The ninth input is accepted |
+| HOLD | Group is complete, waiting for the receiver | 0 | 1 | A rising edge with `out_ready=1` |
+
+You also need a counter for the inputs accepted so far.
+It starts at 0 and goes up only on an input transfer, meaning `in_valid` and `in_ready` are both 1 at a rising edge.
+A clock cycle with `in_valid=0` does not count.
+
+The count is 0 before the first input and 8 after the eighth.
+So if a transfer happens while the count is already 8, that is the ninth input, and the controller moves to HOLD.
+
+In HOLD, `out_valid` stays 1 for as long as the receiver needs.
+At the rising edge where `out_ready=1`, the output is consumed, the state returns to COLLECT, and the count goes back to 0.
+
+#### No input is accepted on the edge that leaves HOLD
+
+`in_ready` is 0 throughout HOLD, including at the edge where the output is consumed.
+If `in_valid=1` at that same edge, the input is not taken, and the producer has to keep offering it.
+The next input can be accepted one edge later at the earliest.
+
+A faster design could finish one group and start the next on the same edge.
+We give up that one cycle on purpose, because it keeps the two states completely separate and easier to get right.
+
+#### How the lab checks this
+
+`days/day06/tb.sv` checks `in_ready` and `out_valid` twice per cycle: once before the rising edge, after the inputs change, and again just after it.
+It sends inputs with gaps between them, stalls the output, and tries to send an input at the exact edge that leaves HOLD.
+It also expects both outputs to be 0 whenever `rst=1`, even before the clock edge, which is why the lab tells you to gate them with reset.
 
 ### Quick practice (25 min)
 
