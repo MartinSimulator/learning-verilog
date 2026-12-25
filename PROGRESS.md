@@ -178,3 +178,10 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - For this to work, we have to make the pixel value signed, but values over 128 have a 1 at the front which read negative --> add a 0 to the front to make it 9b wide
 - multiplying an Nb number by an Mb number needs at most N+M bits -> 8+9 = 17 bit product (signed)
   - in this week's lab we use 20 bits for the output since we'll eventually be adding 9 products in an accumulator which can be as small as `9 * (-32640) = -293760` and as big as `9 * 32385 = 291465` --> if the value is smaller than 20 bits we sign extend
+
+### HDLBits
+
+#### Replication Operator
+
+- this is a very simple exercise that emphasizes that you can replicate a value multiple times using `{num{input}}` 
+- this is really useful for sign extending where you can do something like `assign out = {{24{in[7]}}, in};` to sign extend an 8 bit value to 32 bits
