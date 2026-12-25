@@ -204,3 +204,20 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - first, we make sure both of our values are signed by taking our unsigned pixel and 0 extending it by 1 bit 
 - then, we compute the signed product of coeff and extended pixel, placing this in an intermediate wire 
 - finally, we sign extend the intermediate wire so our 20 bit output value contains the correct signed value
+
+## Day 5 Notes
+
+### Lesson (Lesson Doc)
+
+- This lesson is about pipelining
+- In the lab, I'll be building a circuit that does a multiplication and addition operation
+  - both of these could be completed in one go, but the combinational logic would be slow --> we can put a register between these operations to make our clock speed faster
+- wires always carry some bits, so we need in_valid bit to tell us if the inputs are real (if not then we have a bubble)
+- each instruction goes through a multiplication stage and an addition stage so we can call it 2 cycles
+
+### Quick Practice 
+
+- Pretty simple, just modeling how instructions move through the stages
+- We can't use the live input bias in stage 2 because that would be the value to add for the instruction after it giving us the wrong value
+
+![pipelined instructions example](circuit_sketches/5_pipeline.png)
