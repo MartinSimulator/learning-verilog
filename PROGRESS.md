@@ -185,3 +185,22 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 
 - this is a very simple exercise that emphasizes that you can replicate a value multiple times using `{num{input}}` 
 - this is really useful for sign extending where you can do something like `assign out = {{24{in[7]}}, in};` to sign extend an 8 bit value to 32 bits
+
+#### Signed addition overflow
+
+- this exercise was mainly about how we can check if our sum is outside the range of the 8 bit 2s complement numbers
+- all you have to do is check the sign bit (bit 7) and if a and b match but a and b don't match s, then we know we flipped around to the other side
+
+#### The rest of Quick practice
+
+- 255*(-1) = -255
+- 255*(-128) = -32640
+- 9 * -32640 = -293760
+- Python has to enforce ranges because the numbers calculated are pretty small for Python, but the hardware we're working with don't have the range to support these numbers
+
+### Lab (pixel_product)
+
+- this lab combined the things we learned from the HDLBits exercises
+- first, we make sure both of our values are signed by taking our unsigned pixel and 0 extending it by 1 bit 
+- then, we compute the signed product of coeff and extended pixel, placing this in an intermediate wire 
+- finally, we sign extend the intermediate wire so our 20 bit output value contains the correct signed value
