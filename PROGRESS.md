@@ -221,3 +221,15 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - We can't use the live input bias in stage 2 because that would be the value to add for the instruction after it giving us the wrong value
 
 ![pipelined instructions example](circuit_sketches/5_pipeline.png)
+
+### Lab (pipe_madd)
+
+- I think I learned a lot from this lab
+- The main thing I learned was how to use both clocked and combinational logic in the same module
+- The first thing is you have to create all your wires and registers that you'll need and you define your combinational logic using wires which runs constantly
+- inside your clocked always block, you just put values into registers or move them from register to register
+- on resets, you must set ALL existing registers to 0
+
+### Exit Check
+- Latency is how long a single instruction takes to go from start to finish while throughput is how many instructions are finished per cycle
+- Bias needs a register because addition occurs in the second stage of the pipeline so if we just use the input bias, it's the value for the next operation, not the one in the pipeline
