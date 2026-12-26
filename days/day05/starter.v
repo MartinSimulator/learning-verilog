@@ -9,7 +9,6 @@ module pipe_madd(
 );
 // TODO: product register, matching bias register, stage-valid register
 
-
 wire signed [8:0] pixel_extended;
 assign pixel_extended = {1'b0, pixel};
 

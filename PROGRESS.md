@@ -3,8 +3,8 @@
 - [x] Day 1: lesson, drills, local test, one added test, verbal explanation
 - [x] Day 2: lesson, drills, local test, one added test, verbal explanation
 - [x] Day 3: lesson, drills, local test, one added test, verbal explanation
-- [ ] Day 4: lesson, drills, local test, one added test, verbal explanation
-- [ ] Day 5: lesson, drills, local test, one added test, verbal explanation
+- [x] Day 4: lesson, drills, local test, one added test, verbal explanation
+- [x] Day 5: lesson, drills, local test, one added test, verbal explanation
 - [ ] Day 6: lesson, drills, local test, one added test, verbal explanation
 - [ ] Day 7: lesson, drills, local test, one added test, verbal explanation
 
@@ -167,7 +167,6 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
   - I think it drives on falling edges because register changes occur after the rising edge so when we want to update registers we must change the input before the next rising edge (the previous falling edge is the earliest we can change them). We then check on the rising edge and then #1 so that it reads q0, q1, q2 after the <= updates have finished.
 - what storage does 3x3 window need? --> we'd need registers for the two sets of 3 registers for the above rows
 
-
 ## Day 4 Notes
 
 ### Lesson (Lesson Doc and Reference Doc)
@@ -215,7 +214,7 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - wires always carry some bits, so we need in_valid bit to tell us if the inputs are real (if not then we have a bubble)
 - each instruction goes through a multiplication stage and an addition stage so we can call it 2 cycles
 
-### Quick Practice 
+### Quick Practice
 
 - Pretty simple, just modeling how instructions move through the stages
 - We can't use the live input bias in stage 2 because that would be the value to add for the instruction after it giving us the wrong value
@@ -231,5 +230,20 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - on resets, you must set ALL existing registers to 0
 
 ### Exit Check
+
 - Latency is how long a single instruction takes to go from start to finish while throughput is how many instructions are finished per cycle
 - Bias needs a register because addition occurs in the second stage of the pipeline so if we just use the input bias, it's the value for the next operation, not the one in the pipeline
+
+## Day 6 Notes
+
+### Lesson (Lesson Doc & LaForest's Handshake Rules)
+
+- in previous labs, we simply assign a valid bit to data before sending it, but the receiver is not always ready (may be busy)
+- we need a ready/valid handshake that lets both sides agree on when data moves (valid is from the sender, ready is from the receiver)
+  - a transfer happens at a rising clk edge when both are 1
+- once the sender raises valid, it keeps valid high and data unchanged until transfer happens (if two signals keep changing then they keep missing each other which is called `livelock`)
+- the sender must not wait for ready before raising valid, but the receiver can wait for valid (avoid `deadlock`)
+- receiver can raise/lower ready whenever it needs to
+- FSM (finite state machine): circuit that remembers which mode it is in and changes mode when certain conditions are met
+  - for this lab, we have COLLECT (getering inputs, in_ready=1, out_valid=0, transitions when 9th input is accepted) and HOLD (group is complete and waiting for receiver, in_ready=0, out_valid=1, transitions when rising edge with out_ready=1)
+- 
