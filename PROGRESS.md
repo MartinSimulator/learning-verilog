@@ -246,4 +246,11 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - receiver can raise/lower ready whenever it needs to
 - FSM (finite state machine): circuit that remembers which mode it is in and changes mode when certain conditions are met
   - for this lab, we have COLLECT (getering inputs, in_ready=1, out_valid=0, transitions when 9th input is accepted) and HOLD (group is complete and waiting for receiver, in_ready=0, out_valid=1, transitions when rising edge with out_ready=1)
-- 
+
+### Quick Practice
+
+- for this exercise, I learned that you need to keep your clocked and combinational logic completely separate
+- transition logic goes in the combinational block, while clocked register assignment goes in clocked block
+
+![HDLBits FSM](circuit_sketches/6_fsm.png)
+
