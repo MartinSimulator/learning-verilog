@@ -6,7 +6,7 @@
 - [x] Day 4: lesson, drills, local test, one added test, verbal explanation
 - [x] Day 5: lesson, drills, local test, one added test, verbal explanation
 - [x] Day 6: lesson, drills, local test, one added test, verbal explanation
-- [ ] Day 7: lesson, drills, local test, one added test, verbal explanation
+- [x] Day 7: lesson, drills, local test, one added test, verbal explanation
 
 For each day record: circuit inferred; bug encountered; failing test; fix; one remaining question.
 
@@ -264,3 +264,36 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 - counting clocks is wrong when in_valid=0 since the sending circuit doesn't have data for our burst9 circuit yet
 - a one-cycle done pulse is insufficient because the receiver may not be ready to receive data yet
 - a 10th input can't overwrite the completed transaction because once we have all 9 inputs, we don't accept new ones until we've sent our current data out
+
+## Day 7 Notes
+
+### Lesson (Lesson Doc)
+
+- The lab module for day 7 is mac9 which computes one output pixel of a 3x3 image filter
+- to filter, you take the 3x3 block of pixels around it (the window) and multiply each pixel by the kernel coefficient in the same position --> sum those 9 products to get the result
+- pairs arrive in row-major order (top row left to right to bottom row)
+- so far we've only used simulation (Icarus to run code as a program)
+- synthesis (we'll use Yosys) translate Verilog (RTL or register-transfer level) into a circuit of gates and registers
+
+### Quick Practice
+
+- [1, 2, 3, 4, 5, 6, 7, 8, 9] with kernel [-1, 0, 1, -2, 0, 2, -1, 0 ,1]
+- -1 + 0 + 3 - 8 + 0 + 12 - 7 + 0 + 9 = 8
+- the 9th clocked update must add the 9th product (9th coeff and pixel)
+
+### Lab (mac9)
+
+- in this lab, I implemented a multiply and accumulate circuit which uses a valid/ready handshake for 9 input pixels/coeffs
+- we use the valid/ready handshake to accept values for pixel and coeff which we multiply and add to result, incrementing count for each new product
+- once we hit count=9, we set out_valid=1 and reset count
+- in this lab, I implemented stuff from multiple previous days like zero/sign extension, combinational/clocked logic, synchronous reset, and signed arithmetic
+- lastly, I built the circut using yosys
+
+![yosys circuit render](circuit_sketches/7_yosys.png)
+
+### Exit Check
+
+- a transfer will occur when transfer_in or transfer_out is 1 (only one will be 1 at a time) --> transfer_in means we accept new values into mac9, and transfer_out means we have a finished result to send out
+- we survive backpressure (out_valid=1, out_ready=0) because we keep count=9 and transfer_in=0 so result stays the same until the receiving circuit is ready
+- we need at least 9 cycles per output because we only take one pixel/coeff at a time so in order to build a full result, we must wait for 9 cycles
+  - in the future, we may be able to build a circuit that can take all 9 coeffs/pixels at a time which would speed up our result
