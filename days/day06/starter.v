@@ -16,20 +16,18 @@ module burst9(
     output wire in_ready, out_valid
 );
 
-wire collecting = in_ready && in_valid;
-wire holding = out_ready && out_valid;
+reg [3:0] count;
 
-reg count;
+assign in_ready = rst ? 0 : (count < 4'b1001); // TODO
+assign out_valid = rst ? 0 : (count == 4'b1001); // TODO: FSM + accepted-input counter
 
-assign in_ready = 1'b0; // TODO
-assign out_valid = 1'b0; // TODO: FSM + accepted-input counter
-
-always @* begin
-    
-end
+wire transfer_in = in_ready && in_valid;
+wire transfer_out = out_ready && out_valid;
 
 always @(posedge clk) begin
-
+    if (rst) count <= 4'b0000;
+    else if (transfer_in) count <= count + 4'b0001;
+    else if (transfer_out) count <= 0; 
 end 
 
 

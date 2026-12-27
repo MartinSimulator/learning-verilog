@@ -254,3 +254,13 @@ For each day record: circuit inferred; bug encountered; failing test; fix; one r
 
 ![HDLBits FSM](circuit_sketches/6_fsm.png)
 
+### Lab (burst9)
+
+- this lab exercised both clocked and combinational logic to check if data is ready to be transferred in and out of the circuit
+- we increment count on a rising edge when in_ready and in_valid are both 1; after the 9th accepted input, we enter holding phase with out_valid=1 until out_ready=1. then we clear count and start collecting the next group
+
+### Exit Check
+
+- counting clocks is wrong when in_valid=0 since the sending circuit doesn't have data for our burst9 circuit yet
+- a one-cycle done pulse is insufficient because the receiver may not be ready to receive data yet
+- a 10th input can't overwrite the completed transaction because once we have all 9 inputs, we don't accept new ones until we've sent our current data out
